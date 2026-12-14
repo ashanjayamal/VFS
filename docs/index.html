@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="" xml:lang="">
+<head>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>Vector Feilds on Sphere</title>
+  <meta name="description" content="This is my notes VFS." />
+  <meta name="generator" content="bookdown 0.48 and GitBook 2.6.7" />
+
+  <meta property="og:title" content="Vector Feilds on Sphere" />
+  <meta property="og:type" content="book" />
+  <meta property="og:image" content="https://ashanjayamal.github.io/VFS/path to the social sharing image like images/cover.jpg" />
+  <meta property="og:description" content="This is my notes VFS." />
+  <meta name="github-repo" content="rstudio/bookdown-demo" />
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Vector Feilds on Sphere" />
+  
+  <meta name="twitter:description" content="This is my notes VFS." />
+  <meta name="twitter:image" content="https://ashanjayamal.github.io/VFS/path to the social sharing image like images/cover.jpg" />
+
+<meta name="author" content="Ashan De Silva" />
+
+
+<meta name="date" content="2026-12-14" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  
+  
+
+<link rel="next" href="vector-fields-on-spheres-1.html"/>
+<script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
+<link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet" />
+
+
+
+
+
+
+
+
+<link href="libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet" />
+<link href="libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet" />
+<script src="libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+
+
+
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+
+<link rel="stylesheet" href="style.css" type="text/css" />
+</head>
+
+<body>
+
+
+
+  <div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+
+    <div class="book-summary">
+      <nav role="navigation">
+
+<ul class="summary">
+<li><a href="./">VFS Notes</a></li>
+
+<li class="divider"></li>
+<li class="chapter" data-level="1" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i><b>1</b> Vector Fields on Spheres</a>
+<ul>
+<li class="chapter" data-level="1.0.1" data-path="index.html"><a href="index.html#example"><i class="fa fa-check"></i><b>1.0.1</b> Example</a></li>
+<li class="chapter" data-level="1.0.2" data-path="index.html"><a href="index.html#linearly-independent-vector-fields"><i class="fa fa-check"></i><b>1.0.2</b> Linearly Independent Vector Fields</a></li>
+<li class="chapter" data-level="1.0.3" data-path="index.html"><a href="index.html#example-on-s1"><i class="fa fa-check"></i><b>1.0.3</b> Example on <span class="math inline">\(S^1\)</span></a></li>
+<li class="chapter" data-level="1.1" data-path="index.html"><a href="index.html#main-question"><i class="fa fa-check"></i><b>1.1</b> Main Question</a></li>
+<li class="chapter" data-level="1.2" data-path="index.html"><a href="index.html#the-hurwitz-radon-adams-theorem"><i class="fa fa-check"></i><b>1.2</b> The Hurwitz-Radon-Adams Theorem</a>
+<ul>
+<li class="chapter" data-level="1.2.1" data-path="index.html"><a href="index.html#theorem-hurwitz-radon-adams"><i class="fa fa-check"></i><b>1.2.1</b> Theorem (Hurwitz-Radon-Adams)</a></li>
+<li class="chapter" data-level="1.2.2" data-path="index.html"><a href="index.html#consequences"><i class="fa fa-check"></i><b>1.2.2</b> Consequences</a></li>
+</ul></li>
+<li class="chapter" data-level="1.3" data-path="index.html"><a href="index.html#proof-of-the-first-observation"><i class="fa fa-check"></i><b>1.3</b> Proof of the First Observation</a></li>
+<li class="chapter" data-level="1.4" data-path="index.html"><a href="index.html#proof-of-the-second-observation"><i class="fa fa-check"></i><b>1.4</b> Proof of the Second Observation</a>
+<ul>
+<li class="chapter" data-level="1.4.1" data-path="index.html"><a href="index.html#remark"><i class="fa fa-check"></i><b>1.4.1</b> Remark</a></li>
+</ul></li>
+<li class="chapter" data-level="1.5" data-path="index.html"><a href="index.html#quaternionic-construction"><i class="fa fa-check"></i><b>1.5</b> Quaternionic Construction</a>
+<ul>
+<li class="chapter" data-level="1.5.1" data-path="index.html"><a href="index.html#proposition"><i class="fa fa-check"></i><b>1.5.1</b> Proposition</a></li>
+</ul></li>
+<li class="chapter" data-level="1.6" data-path="index.html"><a href="index.html#octonionic-construction"><i class="fa fa-check"></i><b>1.6</b> Octonionic Construction</a>
+<ul>
+<li class="chapter" data-level="1.6.1" data-path="index.html"><a href="index.html#proposition-1"><i class="fa fa-check"></i><b>1.6.1</b> Proposition</a></li>
+</ul></li>
+<li class="chapter" data-level="1.7" data-path="index.html"><a href="index.html#what-next"><i class="fa fa-check"></i><b>1.7</b> What Next?</a></li>
+</ul></li>
+<li class="chapter" data-level="2" data-path="vector-fields-on-spheres-1.html"><a href="vector-fields-on-spheres-1.html"><i class="fa fa-check"></i><b>2</b> Vector Fields on Spheres</a>
+<ul>
+<li class="chapter" data-level="2.1" data-path="vector-fields-on-spheres-1.html"><a href="vector-fields-on-spheres-1.html#clifford-algebras-and-the-lower-bound"><i class="fa fa-check"></i><b>2.1</b> Clifford Algebras and the Lower Bound</a>
+<ul>
+<li class="chapter" data-level="2.1.1" data-path="vector-fields-on-spheres-1.html"><a href="vector-fields-on-spheres-1.html#recall-the-main-theorem"><i class="fa fa-check"></i><b>2.1.1</b> Recall the Main Theorem</a></li>
+</ul></li>
+<li class="chapter" data-level="2.2" data-path="vector-fields-on-spheres-1.html"><a href="vector-fields-on-spheres-1.html#clifford-algebras"><i class="fa fa-check"></i><b>2.2</b> 1. Clifford Algebras</a>
+<ul>
+<li class="chapter" data-level="2.2.1" data-path="vector-fields-on-spheres-1.html"><a href="vector-fields-on-spheres-1.html#examples"><i class="fa fa-check"></i><b>2.2.1</b> Examples</a></li>
+</ul></li>
+<li class="chapter" data-level="2.3" data-path="vector-fields-on-spheres-1.html"><a href="vector-fields-on-spheres-1.html#basic-facts"><i class="fa fa-check"></i><b>2.3</b> 2. Basic Facts</a>
+<ul>
+<li class="chapter" data-level="2.3.1" data-path="vector-fields-on-spheres-1.html"><a href="vector-fields-on-spheres-1.html#dimension"><i class="fa fa-check"></i><b>2.3.1</b> Dimension</a></li>
+<li class="chapter" data-level="2.3.2" data-path="vector-fields-on-spheres-1.html"><a href="vector-fields-on-spheres-1.html#finite-subgroup"><i class="fa fa-check"></i><b>2.3.2</b> Finite Subgroup</a></li>
+</ul></li>
+<li class="chapter" data-level="2.4" data-path="vector-fields-on-spheres-1.html"><a href="vector-fields-on-spheres-1.html#representations"><i class="fa fa-check"></i><b>2.4</b> 3. Representations</a>
+<ul>
+<li class="chapter" data-level="2.4.1" data-path="vector-fields-on-spheres-1.html"><a href="vector-fields-on-spheres-1.html#invariant-inner-product"><i class="fa fa-check"></i><b>2.4.1</b> Invariant Inner Product</a></li>
+<li class="chapter" data-level="2.4.2" data-path="vector-fields-on-spheres-1.html"><a href="vector-fields-on-spheres-1.html#example-smallest-representation-of-cl_1"><i class="fa fa-check"></i><b>2.4.2</b> Example: Smallest Representation of <span class="math inline">\(Cl_1\)</span></a></li>
+</ul></li>
+<li class="chapter" data-level="2.5" data-path="vector-fields-on-spheres-1.html"><a href="vector-fields-on-spheres-1.html#relation-to-vector-fields"><i class="fa fa-check"></i><b>2.5</b> 4. Relation to Vector Fields</a>
+<ul>
+<li class="chapter" data-level="2.5.1" data-path="vector-fields-on-spheres-1.html"><a href="vector-fields-on-spheres-1.html#claim"><i class="fa fa-check"></i><b>2.5.1</b> Claim</a></li>
+<li class="chapter" data-level="2.5.2" data-path="vector-fields-on-spheres-1.html"><a href="vector-fields-on-spheres-1.html#theorem"><i class="fa fa-check"></i><b>2.5.2</b> Theorem</a></li>
+</ul></li>
+<li class="chapter" data-level="2.6" data-path="vector-fields-on-spheres-1.html"><a href="vector-fields-on-spheres-1.html#minimal-representation-dimensions"><i class="fa fa-check"></i><b>2.6</b> 5. Minimal Representation Dimensions</a></li>
+<li class="chapter" data-level="2.7" data-path="vector-fields-on-spheres-1.html"><a href="vector-fields-on-spheres-1.html#bott-periodicity"><i class="fa fa-check"></i><b>2.7</b> 6. Bott Periodicity</a>
+<ul>
+<li class="chapter" data-level="2.7.1" data-path="vector-fields-on-spheres-1.html"><a href="vector-fields-on-spheres-1.html#theorem-1"><i class="fa fa-check"></i><b>2.7.1</b> Theorem</a></li>
+</ul></li>
+<li class="chapter" data-level="2.8" data-path="vector-fields-on-spheres-1.html"><a href="vector-fields-on-spheres-1.html#producing-the-lower-bound"><i class="fa fa-check"></i><b>2.8</b> 7. Producing the Lower Bound</a>
+<ul>
+<li class="chapter" data-level="2.8.1" data-path="vector-fields-on-spheres-1.html"><a href="vector-fields-on-spheres-1.html#answer"><i class="fa fa-check"></i><b>2.8.1</b> Answer</a></li>
+</ul></li>
+</ul></li>
+<li class="divider"></li>
+<li><a href="https://github.com/ashanjayamal" target="blank">Ashan Jayamal</a></li>
+
+</ul>
+
+      </nav>
+    </div>
+
+    <div class="book-body">
+      <div class="body-inner">
+        <div class="book-header" role="navigation">
+          <h1>
+            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">Vector Feilds on Sphere</a>
+          </h1>
+        </div>
+
+        <div class="page-wrapper" tabindex="-1" role="main">
+          <div class="page-inner">
+
+            <section class="normal" id="section-">
+<div id="header">
+<h1 class="title">Vector Feilds on Sphere</h1>
+<p class="author"><em>Ashan De Silva</em></p>
+<p class="date"><em>2026-12-14</em></p>
+</div>
+<div id="vector-fields-on-spheres" class="section level1 hasAnchor" number="1">
+<h1><span class="header-section-number">Chapter 1</span> Vector Fields on Spheres<a href="index.html#vector-fields-on-spheres" class="anchor-section" aria-label="Anchor link to header"></a></h1>
+<p><img src="image/cover.png" />
+## Introduction</p>
+<p>A vector field on a sphere <span class="math inline">\(S^{n-1}=\{x\in\mathbb{R}^n:\|x\|=1\}\)</span> is a continuous choice of tangent vectors.</p>
+<iframe src="sphere.html" width="800" height="600" style="border:none;">
+</iframe>
+<p>Equivalently, a vector field is a section <span class="math inline">\(v:S^{n-1}\to TS^{n-1}\)</span> of the tangent bundle satisfying <span class="math inline">\(\pi\circ v = \operatorname{Id}_{S^{n-1}}\)</span>.</p>
+<p>We can also think of a vector field as a continuous map <span class="math inline">\(v:S^{n-1}\to \mathbb R^n\)</span> such that <span class="math inline">\(v(x)\perp x\)</span> for every <span class="math inline">\(x\in S^{n-1}\)</span>.</p>
+<div id="example" class="section level3 hasAnchor" number="1.0.1">
+<h3><span class="header-section-number">1.0.1</span> Example<a href="index.html#example" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Choose <span class="math inline">\(v(x)=0\)</span> for every <span class="math inline">\(x\)</span>. This is the <strong>zero vector field</strong>.</p>
+<p>A vector field <span class="math inline">\(v\)</span> is <strong>non-vanishing</strong> (or <strong>nowhere vanishing</strong>) if <span class="math inline">\(v(x)\neq 0\)</span> for every <span class="math inline">\(x\)</span>.</p>
+<p>If <span class="math inline">\(v(x)\neq 0\)</span> everywhere, then one may normalize it to obtain a unit vector field. Thus <span class="math inline">\(v\)</span> becomes a continuous map <span class="math inline">\(S^{n-1}\to S^{n-1}\)</span>.</p>
+</div>
+<div id="linearly-independent-vector-fields" class="section level3 hasAnchor" number="1.0.2">
+<h3><span class="header-section-number">1.0.2</span> Linearly Independent Vector Fields<a href="index.html#linearly-independent-vector-fields" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Vector fields <span class="math inline">\(v_1,\dots,v_k\)</span> are <strong>linearly independent</strong> if, for every <span class="math inline">\(x\in S^{n-1}\)</span>, the vectors <span class="math inline">\(v_1(x),\dots,v_k(x)\)</span> are linearly independent in <span class="math inline">\(\mathbb R^n\)</span>.</p>
+<p>Using Gram-Schmidt, linearly independent vector fields may be replaced by orthonormal ones so that</p>
+<p><span class="math display">\[
+v_i(x)\cdot v_j(x)=
+\begin{cases}
+1,&amp; i=j,\\
+0,&amp; i\neq j.
+\end{cases}
+\]</span></p>
+</div>
+<div id="example-on-s1" class="section level3 hasAnchor" number="1.0.3">
+<h3><span class="header-section-number">1.0.3</span> Example on <span class="math inline">\(S^1\)</span><a href="index.html#example-on-s1" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Represent <span class="math inline">\(S^1=\{(\cos t,\sin t):0\le t\le 2\pi\}\)</span>.</p>
+<p>Then <span class="math inline">\(v(x)=(-\sin t,\cos t)\)</span> is a non-vanishing (indeed unit) vector field.</p>
+<p>Another example is <span class="math inline">\(v_1(x)=(\sin t,-\cos t)\)</span>, but <span class="math inline">\(v_1\)</span> and <span class="math inline">\(v\)</span> are linearly dependent.</p>
+<hr />
+</div>
+<div id="main-question" class="section level2 hasAnchor" number="1.1">
+<h2><span class="header-section-number">1.1</span> Main Question<a href="index.html#main-question" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Does there always exist a non-vanishing vector field on <span class="math inline">\(S^{n-1}\subset\mathbb R^n\)</span>? If so, how many linearly independent ones are there?</p>
+<hr />
+</div>
+<div id="the-hurwitz-radon-adams-theorem" class="section level2 hasAnchor" number="1.2">
+<h2><span class="header-section-number">1.2</span> The Hurwitz-Radon-Adams Theorem<a href="index.html#the-hurwitz-radon-adams-theorem" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Write <span class="math inline">\(n=a\,2^{\nu(n)}\)</span>, where <span class="math inline">\(a\)</span> is odd.</p>
+<p>Write <span class="math inline">\(\nu(n)=4b+c\)</span>, where <span class="math inline">\(0\le c\le 3\)</span>, and define</p>
+<p><span class="math display">\[
+\rho(n)=8b+2^c.
+\]</span></p>
+<div id="theorem-hurwitz-radon-adams" class="section level3 hasAnchor" number="1.2.1">
+<h3><span class="header-section-number">1.2.1</span> Theorem (Hurwitz-Radon-Adams)<a href="index.html#theorem-hurwitz-radon-adams" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>There are precisely <span class="math inline">\(\rho(n)-1\)</span> linearly independent vector fields on <span class="math inline">\(S^{n-1}\)</span>.</p>
+<ul>
+<li><strong>Hurwitz-Radon:</strong> lower bound (explicit constructions).</li>
+<li><strong>Adams:</strong> upper bound (algebraic topology).</li>
+</ul>
+</div>
+<div id="consequences" class="section level3 hasAnchor" number="1.2.2">
+<h3><span class="header-section-number">1.2.2</span> Consequences<a href="index.html#consequences" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p><strong>Case: <span class="math inline">\(n\)</span> odd.</strong></p>
+<p>If <span class="math inline">\(n\)</span> is odd, then <span class="math inline">\(\nu(n)=0\)</span> and <span class="math inline">\(\rho(n)=1\)</span>. Hence <span class="math inline">\(\rho(n)-1=0\)</span>.</p>
+<p>Therefore there is no non-vanishing vector field on an even-dimensional sphere.</p>
+<p><strong>Case: <span class="math inline">\(n\)</span> even.</strong></p>
+<p>If <span class="math inline">\(n\)</span> is even, then <span class="math inline">\(\nu(n)\ge 1\)</span>, so <span class="math inline">\(\rho(n)-1\ge 1\)</span>.</p>
+<p>Hence every odd-dimensional sphere possesses a non-vanishing vector field.</p>
+<hr />
+</div>
+</div>
+<div id="proof-of-the-first-observation" class="section level2 hasAnchor" number="1.3">
+<h2><span class="header-section-number">1.3</span> Proof of the First Observation<a href="index.html#proof-of-the-first-observation" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Suppose that <span class="math inline">\(v:S^{n-1}\to S^{n-1}\)</span> is a non-vanishing vector field and <span class="math inline">\(n\)</span> is odd.</p>
+<p>Define</p>
+<p><span class="math display">\[
+H_t(x)=\cos(\pi t)x+\sin(\pi t)v(x).
+\]</span></p>
+<p>Then <span class="math inline">\(H_t\)</span> is a homotopy from <span class="math inline">\(H_0=\operatorname{Id}_{S^{n-1}}\)</span> to <span class="math inline">\(H_1=-\operatorname{Id}_{S^{n-1}}\)</span>.</p>
+<p>Thus</p>
+<p><span class="math display">\[
+\operatorname{Id}_{S^{n-1}}
+\simeq
+-\operatorname{Id}_{S^{n-1}}.
+\]</span></p>
+<p>Homotopic maps have the same degree, but <span class="math inline">\(\deg(\operatorname{Id}_{S^{n-1}})=1\)</span>, while</p>
+<p><span class="math display">\[
+\deg(-\operatorname{Id}_{S^{n-1}})
+=(-1)^n.
+\]</span></p>
+<p>For odd <span class="math inline">\(n\)</span>, these are different, yielding a contradiction.</p>
+<hr />
+</div>
+<div id="proof-of-the-second-observation" class="section level2 hasAnchor" number="1.4">
+<h2><span class="header-section-number">1.4</span> Proof of the Second Observation<a href="index.html#proof-of-the-second-observation" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Suppose <span class="math inline">\(n=2m\)</span>.</p>
+<p>For <span class="math inline">\(x=(x_1,x_2,\dots,x_{2m})\)</span>, define</p>
+<p><span class="math display">\[
+v(x)
+=
+(-x_2,x_1,\dots,-x_{2m},x_{2m-1}).
+\]</span></p>
+<p>Then <span class="math inline">\(\|v(x)\|=1\)</span> and <span class="math inline">\(v(x)\perp x\)</span>.</p>
+<p>Thus <span class="math inline">\(v\)</span> is a unit tangent vector field.</p>
+<div id="remark" class="section level3 hasAnchor" number="1.4.1">
+<h3><span class="header-section-number">1.4.1</span> Remark<a href="index.html#remark" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>This uses the identification <span class="math inline">\(\mathbb R^{2m}\cong \mathbb C^m\)</span>.</p>
+<p>Multiplication by <span class="math inline">\(i\)</span> sends <span class="math inline">\((x_1,x_2)\mapsto(-x_2,x_1)\)</span>, which is exactly the construction above.</p>
+<hr />
+</div>
+</div>
+<div id="quaternionic-construction" class="section level2 hasAnchor" number="1.5">
+<h2><span class="header-section-number">1.5</span> Quaternionic Construction<a href="index.html#quaternionic-construction" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Since <span class="math inline">\(\mathbb R^{4m}\cong \mathbb H^m\)</span>, we can use quaternion multiplication.</p>
+<p>Recall that <span class="math inline">\(i^2=j^2=k^2=-1\)</span> and</p>
+<p><span class="math display">\[
+ij=k,\quad
+jk=i,\quad
+ki=j.
+\]</span></p>
+<p>Multiplication by <span class="math inline">\(i,j,k\)</span> produces three vector fields <span class="math inline">\(v_i,\quad v_j,\quad v_k\)</span> on <span class="math inline">\(S^{4m-1}\)</span>.</p>
+<p>These satisfy <span class="math inline">\(v_i(x),v_j(x),v_k(x)\)</span> orthonormal for every <span class="math inline">\(x\in S^{4m-1}\)</span>.</p>
+<div id="proposition" class="section level3 hasAnchor" number="1.5.1">
+<h3><span class="header-section-number">1.5.1</span> Proposition<a href="index.html#proposition" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>There are at least three linearly independent vector fields on <span class="math inline">\(S^{4m-1}\)</span>.</p>
+<hr />
+</div>
+</div>
+<div id="octonionic-construction" class="section level2 hasAnchor" number="1.6">
+<h2><span class="header-section-number">1.6</span> Octonionic Construction<a href="index.html#octonionic-construction" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Using octonions <span class="math inline">\(\mathbb O\)</span>, the same idea yields:</p>
+<div id="proposition-1" class="section level3 hasAnchor" number="1.6.1">
+<h3><span class="header-section-number">1.6.1</span> Proposition<a href="index.html#proposition-1" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>There are at least seven linearly independent vector fields on <span class="math inline">\(S^{8m-1}\)</span>.</p>
+<hr />
+</div>
+</div>
+<div id="what-next" class="section level2 hasAnchor" number="1.7">
+<h2><span class="header-section-number">1.7</span> What Next?<a href="index.html#what-next" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>The only finite-dimensional division algebras over <span class="math inline">\(\mathbb R\)</span> are</p>
+<p><span class="math display">\[
+\mathbb R,\quad
+\mathbb C,\quad
+\mathbb H,\quad
+\mathbb O.
+\]</span></p>
+<p>To go further, we use <strong>Clifford algebras</strong>, which will produce many more vector fields.</p>
+
+</div>
+</div>
+            </section>
+
+          </div>
+        </div>
+      </div>
+
+<a href="vector-fields-on-spheres-1.html" class="navigation navigation-next navigation-unique" aria-label="Next page"><i class="fa fa-angle-right"></i></a>
+    </div>
+  </div>
+<script src="libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+  "sharing": {
+    "github": false,
+    "facebook": true,
+    "twitter": true,
+    "linkedin": false,
+    "weibo": false,
+    "instapaper": false,
+    "vk": false,
+    "whatsapp": false,
+    "all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
+  },
+  "fontsettings": {
+    "theme": "white",
+    "family": "sans",
+    "size": 2
+  },
+  "edit": {
+    "link": "https://github.com/ashanjayamal/VFS/edit/BRANCH/index.Rmd",
+    "text": "Edit"
+  },
+  "history": {
+    "link": null,
+    "text": null
+  },
+  "view": {
+    "link": null,
+    "text": null
+  },
+  "download": ["_main.pdf"],
+  "search": {
+    "engine": "fuse",
+    "options": null
+  },
+  "toc": {
+    "collapse": "subsection"
+  }
+});
+});
+</script>
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+</body>
+
+</html>

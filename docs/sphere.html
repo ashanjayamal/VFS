@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tangent Bundle TS²</title>
+
+<style>
+body {
+    margin: 0;
+    overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    background: #ffffff;
+    user-select: none;
+}
+
+#controls {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.94);
+    padding: 14px 16px;
+    border-radius: 12px;
+    border: 1px solid #d0d7de;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+    width: 245px;
+    font-size: 13px;
+    color: #1f2328;
+}
+
+#controls h3 {
+    margin: 0 0 8px 0;
+    font-size: 15px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 6px;
+}
+
+#controls label {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin: 6px 0;
+    cursor: pointer;
+}
+
+.section-title {
+    font-weight: 600;
+    margin-top: 10px;
+    margin-bottom: 4px;
+    font-size: 12px;
+    color: #57606a;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.math-box {
+    position: absolute;
+    bottom: 14px;
+    left: 14px;
+    background: rgba(255, 255, 255, 0.94);
+    padding: 12px 16px;
+    border-radius: 12px;
+    border: 1px solid #d0d7de;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+    font-size: 13px;
+    line-height: 1.5;
+    color: #1f2328;
+    pointer-events: none;
+}
+
+.label-tag {
+    position: absolute;
+    font-weight: bold;
+    font-size: 14px;
+    pointer-events: none;
+    text-shadow: 0 0 4px #fff, 0 0 4px #fff;
+    transform: translate(-50%, -50%);
+}
+
+.hint {
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px solid #eee;
+    font-size: 11.5px;
+    color: #57606a;
+    line-height: 1.4;
+}
+</style>
+</head>
+
+<body>
+
+<div id="controls">
+    <h3>Tangent Bundle <i>TS²</i></h3>
+
+    <div class="section-title">Fiber at x (T<sub>x</sub>S²)</div>
+    <label><input type="checkbox" id="planeCB" checked> Tangent Plane (T<sub>x</sub>S²)</label>
+    <label><input type="checkbox" id="fieldCB" checked> Section Vector v(x)</label>
+    <label><input type="checkbox" id="basisCB"> Local Basis (e₁, e₂)</label>
+    <label><input type="checkbox" id="normalCB"> Normal Vector</label>
+
+    <div class="section-title">Tangent Bundle View</div>
+    <label><input type="checkbox" id="bundleCB" checked> Show Bundle Fibers (TS²)</label>
+    <label><input type="checkbox" id="projCB"> Lift Fibers (Visualize π: TS² → S²)</label>
+
+    <div class="hint">
+        • <b>Left-drag</b>: Move point <i>x</i><br>
+        • <b>Right-drag / Shift+drag</b>: Rotate view<br>
+        • <b>Scroll</b>: Zoom in/out
+    </div>
+</div>
+
+<div class="math-box">
+    <b>Tangent Bundle:</b> &nbsp;<i>TS²</i> = { (<i>x</i>, <i>v</i>) &nbsp;|&nbsp; <i>x</i> ∈ <i>S²</i>, &nbsp;<i>v</i> ∈ <i>T<sub>x</sub>S²</i> ≅ ℝ² }<br>
+    <b>Projection:</b> &nbsp;π : <i>TS²</i> → <i>S²</i>, &nbsp;π(<i>x</i>, <i>v</i>) = <i>x</i> &nbsp;|&nbsp;
+    <b>Section:</b> &nbsp;<i>v</i> : <i>S²</i> → <i>TS²</i>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+<script>
+/////////////////////////////////////////////////
+// Scene & Camera Setup
+/////////////////////////////////////////////////
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xffffff);
+
+const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
+let camRadius = 4.2;
+let camTheta = Math.PI / 3;
+let camPhi = Math.PI / 4;
+
+function updateCamera() {
+    camera.position.set(
+        camRadius * Math.sin(camTheta) * Math.cos(camPhi),
+        camRadius * Math.cos(camTheta),
+        camRadius * Math.sin(camTheta) * Math.sin(camPhi)
+    );
+    camera.lookAt(0, 0, 0);
+}
+updateCamera();
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(window.devicePixelRatio);
+renderer.setSize(window.innerWidth, window.innerHeight);
+document.body.appendChild(renderer.domElement);
+
+/////////////////////////////////////////////////
+// Lighting
+/////////////////////////////////////////////////
+scene.add(new THREE.AmbientLight(0xffffff, 0.75));
+const dirLight = new THREE.DirectionalLight(0xffffff, 0.85);
+dirLight.position.set(5, 6, 5);
+scene.add(dirLight);
+
+/////////////////////////////////////////////////
+// Base Manifold S² (Always Visible)
+/////////////////////////////////////////////////
+const sphereGroup = new THREE.Group();
+const sphere = new THREE.Mesh(
+    new THREE.SphereGeometry(1, 64, 64),
+    new THREE.MeshPhongMaterial({
+        color: 0xdff5e8,
+        transparent: true,
+        opacity: 0.72,
+        shininess: 30
+    })
+);
+sphereGroup.add(sphere);
+
+const wireSphere = new THREE.Mesh(
+    new THREE.SphereGeometry(1.001, 24, 16),
+    new THREE.MeshBasicMaterial({
+        color: 0x1a7f37,
+        wireframe: true,
+        transparent: true,
+        opacity: 0.12
+    })
+);
+sphereGroup.add(wireSphere);
+
+const equatorGeo = new THREE.RingGeometry(0.998, 1.006, 64);
+const equatorMat = new THREE.MeshBasicMaterial({ color: 0x1a7f37, side: THREE.DoubleSide, transparent: true, opacity: 0.45 });
+const equator = new THREE.Mesh(equatorGeo, equatorMat);
+equator.rotation.x = Math.PI / 2;
+sphereGroup.add(equator);
+
+scene.add(sphereGroup);
+
+/////////////////////////////////////////////////
+// Helper Functions
+/////////////////////////////////////////////////
+function createArrow(color, length = 0.65) {
+    return new THREE.ArrowHelper(new THREE.Vector3(1, 0, 0), new THREE.Vector3(), length, color, 0.13, 0.08);
+}
+
+function createTangentPlane(fillColor, borderColor, size = 1.2) {
+    const group = new THREE.Group();
+    const mesh = new THREE.Mesh(
+        new THREE.PlaneGeometry(size, size),
+        new THREE.MeshBasicMaterial({
+            color: fillColor,
+            transparent: true,
+            opacity: 0.28,
+            side: THREE.DoubleSide,
+            depthWrite: false
+        })
+    );
+    const edges = new THREE.EdgesGeometry(new THREE.PlaneGeometry(size, size));
+    const line = new THREE.LineSegments(edges, new THREE.LineBasicMaterial({ color: borderColor, linewidth: 2 }));
+    group.add(mesh);
+    group.add(line);
+    return group;
+}
+
+function makeLabel(html, color) {
+    const div = document.createElement("div");
+    div.className = "label-tag";
+    div.innerHTML = html;
+    div.style.color = color;
+    document.body.appendChild(div);
+    return div;
+}
+
+function updateLabel(div, pos3D, visible = true) {
+    if (!visible) {
+        div.style.display = "none";
+        return;
+    }
+    const p = pos3D.clone().project(camera);
+    if (p.z > 1) {
+        div.style.display = "none";
+        return;
+    }
+    div.style.display = "block";
+    div.style.left = ((p.x + 1) / 2 * window.innerWidth) + "px";
+    div.style.top = ((-p.y + 1) / 2 * window.innerHeight) + "px";
+}
+
+function evaluateVectorField(p) {
+    const v = new THREE.Vector3(-p.z, 0, p.x);
+    v.sub(p.clone().multiplyScalar(v.dot(p)));
+    if (v.length() < 1e-6) {
+        v.set(0, 1, 0).sub(p.clone().multiplyScalar(p.y));
+    }
+    return v.normalize();
+}
+
+function computeBasis(n) {
+    let e1 = new THREE.Vector3(0, 1, 0).cross(n);
+    if (e1.length() < 1e-6) e1 = new THREE.Vector3(1, 0, 0);
+    e1.normalize();
+    const e2 = n.clone().cross(e1).normalize();
+    return { e1, e2 };
+}
+
+/////////////////////////////////////////////////
+// Primary Fiber at Point x
+/////////////////////////////////////////////////
+function buildFiberNode(pointColor, planeFill, planeBorder, vectorColor) {
+    const dot = new THREE.Mesh(
+        new THREE.SphereGeometry(0.045, 24, 24),
+        new THREE.MeshBasicMaterial({ color: pointColor })
+    );
+    scene.add(dot);
+
+    const baseDot = new THREE.Mesh(
+        new THREE.SphereGeometry(0.032, 16, 16),
+        new THREE.MeshBasicMaterial({ color: pointColor, transparent: true, opacity: 0.5 })
+    );
+    scene.add(baseDot);
+
+    const projGeo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]);
+    const projLine = new THREE.Line(
+        projGeo,
+        new THREE.LineDashedMaterial({ color: planeBorder, dashSize: 0.06, gapSize: 0.04 })
+    );
+    scene.add(projLine);
+
+    const plane = createTangentPlane(planeFill, planeBorder, 1.2);
+    scene.add(plane);
+
+    const vArrow = createArrow(vectorColor, 0.55);
+    const nArrow = createArrow(0x0969da, 0.55);
+    const e1Arrow = createArrow(0x2da44e, 0.45);
+    const e2Arrow = createArrow(0x2da44e, 0.45);
+
+    scene.add(vArrow, nArrow, e1Arrow, e2Arrow);
+
+    return { dot, baseDot, projLine, plane, vArrow, nArrow, e1Arrow, e2Arrow };
+}
+
+const fiberX = buildFiberNode(0x116329, 0x2da44e, 0x1a7f37, 0xd1242f);
+
+const labelX = makeLabel("x", "#116329");
+const labelTx = makeLabel("T<sub>x</sub>S² ≅ ℝ²", "#1a7f37");
+const labelS2 = makeLabel("S² ⊂ ℝ³", "#1a7f37");
+
+/////////////////////////////////////////////////
+// Distributed Tangent Bundle Fibers (TS²)
+/////////////////////////////////////////////////
+const bundleGroup = new THREE.Group();
+scene.add(bundleGroup);
+
+const bundleSamples = [];
+const numSamples = 26;
+const goldenRatio = (1 + Math.sqrt(5)) / 2;
+
+for (let i = 0; i < numSamples; i++) {
+    const t = i / numSamples;
+    const inclination = Math.acos(1 - 2 * t);
+    const azimuth = 2 * Math.PI * i / goldenRatio;
+
+    const dir = new THREE.Vector3(
+        Math.sin(inclination) * Math.cos(azimuth),
+        Math.cos(inclination),
+        Math.sin(inclination) * Math.sin(azimuth)
+    ).normalize();
+
+    const miniPlane = createTangentPlane(0x8250df, 0x8250df, 0.42);
+    const miniArrow = createArrow(0xcf222e, 0.24);
+    const miniDot = new THREE.Mesh(
+        new THREE.SphereGeometry(0.02, 12, 12),
+        new THREE.MeshBasicMaterial({ color: 0x6639ba })
+    );
+
+    bundleGroup.add(miniPlane, miniArrow, miniDot);
+    bundleSamples.push({ dir, miniPlane, miniArrow, miniDot });
+}
+
+/////////////////////////////////////////////////
+// State & Update Loop
+/////////////////////////////////////////////////
+let stateX = { theta: 1.02, phi: 0.75 };
+let liftAmount = 0;
+let targetLift = 0;
+
+function sphericalToVec(theta, phi) {
+    return new THREE.Vector3(
+        Math.sin(theta) * Math.cos(phi),
+        Math.cos(theta),
+        Math.sin(theta) * Math.sin(phi)
+    ).normalize();
+}
+
+function updateSingleFiber(fiber, basePos, liftOffset) {
+    const fiberOrigin = basePos.clone().multiplyScalar(1 + liftOffset);
+    const { e1, e2 } = computeBasis(basePos);
+    const v = evaluateVectorField(basePos);
+
+    fiber.dot.position.copy(fiberOrigin);
+    fiber.baseDot.position.copy(basePos);
+    fiber.baseDot.visible = liftOffset > 0.02;
+
+    fiber.projLine.visible = liftOffset > 0.02;
+    if (fiber.projLine.visible) {
+        fiber.projLine.geometry.setFromPoints([fiberOrigin, basePos]);
+        fiber.projLine.computeLineDistances();
+    }
+
+    fiber.plane.position.copy(fiberOrigin);
+    const basisMatrix = new THREE.Matrix4().makeBasis(e1, e2, basePos);
+    fiber.plane.setRotationFromMatrix(basisMatrix);
+
+    fiber.vArrow.position.copy(fiberOrigin);
+    fiber.vArrow.setDirection(v);
+
+    fiber.nArrow.position.copy(fiberOrigin);
+    fiber.nArrow.setDirection(basePos);
+
+    fiber.e1Arrow.position.copy(fiberOrigin);
+    fiber.e1Arrow.setDirection(e1);
+
+    fiber.e2Arrow.position.copy(fiberOrigin);
+    fiber.e2Arrow.setDirection(e2);
+
+    return { fiberOrigin, e1, e2 };
+}
+
+function updateScene() {
+    const posX = sphericalToVec(stateX.theta, stateX.phi);
+    const resX = updateSingleFiber(fiberX, posX, liftAmount);
+
+    bundleSamples.forEach(sample => {
+        const { dir, miniPlane, miniArrow, miniDot } = sample;
+        const tooClose = dir.distanceTo(posX) < 0.4;
+        miniPlane.visible = !tooClose;
+        miniArrow.visible = !tooClose && fieldCB.checked;
+        miniDot.visible = !tooClose;
+
+        if (!tooClose) {
+            const origin = dir.clone().multiplyScalar(1 + liftAmount * 0.85);
+            const { e1, e2 } = computeBasis(dir);
+            const v = evaluateVectorField(dir);
+
+            miniDot.position.copy(origin);
+            miniPlane.position.copy(origin);
+            miniPlane.setRotationFromMatrix(new THREE.Matrix4().makeBasis(e1, e2, dir));
+
+            miniArrow.position.copy(origin);
+            miniArrow.setDirection(v);
+        }
+    });
+
+    updateLabel(labelX, resX.fiberOrigin.clone().addScaledVector(resX.e1, -0.14));
+    updateLabel(labelTx, resX.fiberOrigin.clone().addScaledVector(resX.e1, 0.56).addScaledVector(resX.e2, -0.46), planeCB.checked);
+    updateLabel(labelS2, new THREE.Vector3(0, -1.22, 0));
+}
+
+/////////////////////////////////////////////////
+// UI Event Listeners
+/////////////////////////////////////////////////
+const planeCB = document.getElementById("planeCB");
+const fieldCB = document.getElementById("fieldCB");
+const basisCB = document.getElementById("basisCB");
+const normalCB = document.getElementById("normalCB");
+const bundleCB = document.getElementById("bundleCB");
+const projCB = document.getElementById("projCB");
+
+function syncVisibility() {
+    fiberX.plane.visible = planeCB.checked;
+    fiberX.vArrow.visible = fieldCB.checked;
+    fiberX.e1Arrow.visible = basisCB.checked;
+    fiberX.e2Arrow.visible = basisCB.checked;
+    fiberX.nArrow.visible = normalCB.checked;
+
+    bundleGroup.visible = bundleCB.checked;
+    targetLift = projCB.checked ? 0.36 : 0.0;
+}
+
+[planeCB, fieldCB, basisCB, normalCB, bundleCB, projCB].forEach(cb => {
+    cb.onchange = syncVisibility;
+});
+syncVisibility();
+
+/////////////////////////////////////////////////
+// Mouse & Wheel Interaction
+/////////////////////////////////////////////////
+let dragMode = null;
+
+window.addEventListener("contextmenu", e => e.preventDefault());
+
+window.addEventListener("mousedown", e => {
+    if (e.target.closest("#controls")) return;
+    if (e.button === 2 || e.shiftKey) {
+        dragMode = "camera";
+    } else if (e.button === 0) {
+        dragMode = "point";
+    }
+});
+
+window.addEventListener("mouseup", () => {
+    dragMode = null;
+});
+
+window.addEventListener("mousemove", e => {
+    if (!dragMode) return;
+
+    if (dragMode === "camera") {
+        camPhi -= e.movementX * 0.008;
+        camTheta = Math.max(0.12, Math.min(Math.PI - 0.12, camTheta - e.movementY * 0.008));
+        updateCamera();
+    } else if (dragMode === "point") {
+        stateX.phi -= e.movementX * 0.01;
+        stateX.theta = Math.max(0.08, Math.min(Math.PI - 0.08, stateX.theta + e.movementY * 0.01));
+    }
+});
+
+window.addEventListener("wheel", e => {
+    camRadius = Math.max(2.3, Math.min(8.0, camRadius + e.deltaY * 0.003));
+    updateCamera();
+});
+
+window.addEventListener("resize", () => {
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+});
+
+/////////////////////////////////////////////////
+// Animation Loop
+/////////////////////////////////////////////////
+function animate() {
+    requestAnimationFrame(animate);
+
+    liftAmount += (targetLift - liftAmount) * 0.12;
+    updateScene();
+
+    renderer.render(scene, camera);
+}
+
+animate();
+</script>
+
+</body>
+</html>
